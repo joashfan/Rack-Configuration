@@ -1,0 +1,98 @@
+body { overscroll-behavior: none; } 
+        
+.rack-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.rack-scroll::-webkit-scrollbar-track { background: #1f2937; }
+.rack-scroll::-webkit-scrollbar-thumb { background: #4b5563; border-radius: 3px; }
+
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.rack-hole {
+    width: 5px; height: 5px; background-color: #111827;
+    border-radius: 50%; margin: 3px;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.5);
+}
+.rack-u-marker { font-variant-numeric: tabular-nums; font-size: 10px; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.animate-fadeIn { animation: fadeIn 0.2s ease-out; }
+
+@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+.animate-slideIn { animation: slideIn 0.3s ease-out; }
+
+.loading-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7); z-index: 100;
+    display: flex; justify-content: center; align-items: center;
+    color: white; font-size: 1.2rem;
+}
+
+.tech-bg {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.safe-pb { padding-bottom: env(safe-area-inset-bottom); }
+
+/* Print Styles */
+@media print {
+    @page { size: A4; margin: 0; }
+    html, body { 
+        background-color: white !important; 
+        color: black !important; 
+        height: auto !important; 
+        overflow: visible !important; 
+        width: 100%;
+        margin: 0;
+    }
+    #root { 
+        height: auto !important; 
+        overflow: visible !important; 
+        display: block !important;
+    }
+    
+    /* Hide all editor UI elements */
+    .no-print { display: none !important; }
+    
+    /* Report Specifics */
+    .report-screen-view {
+        background-color: white !important;
+        padding: 0 !important;
+        display: block !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+    .report-paper {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 100vh !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 10mm !important;
+        border: none !important;
+    }
+    
+    /* Force background colors/images to print */
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Screen Styles for Report Mode */
+.report-screen-view {
+    background-color: #52525b; /* Dark gray bg for preview */
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    overflow-y: auto;
+}
+.report-paper {
+    background-color: white;
+    width: 210mm; /* A4 width */
+    min-height: 297mm; /* A4 height */
+    padding: 15mm; /* Standard margins */
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+    color: #111827;
+    position: relative;
+    box-sizing: border-box;
+}
